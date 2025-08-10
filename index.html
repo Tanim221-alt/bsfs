@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bestie 🌸</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        .flower-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #ff69b4;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s;
+        }
+
+        .flower-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .flower {
+            position: absolute;
+            width: 0;
+            height: 0;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ffb6c1;
+            border-radius: 50% 50% 0 50%;
+            transform-origin: bottom right;
+            opacity: 0;
+        }
+
+        .center {
+            position: absolute;
+            background: #ffd700;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+
+        .sprinkle {
+            position: absolute;
+            background: #ffb6c1;
+            border-radius: 50%;
+            opacity: 0;
+        }
+
+        .message {
+            position: absolute;
+            bottom: 20%;
+            opacity: 0;
+            color: #e84393;
+            font-size: 24px;
+            font-weight: bold;
+            transition: opacity 1s;
+            text-align: center;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <button class="flower-btn" id="flowerBtn">🌸</button>
+    <div id="flowerContainer"></div>
+    <div class="message" id="message">You make my world bloom!</div>
+
+    <script>
+        const btn = document.getElementById('flowerBtn');
+        const container = document.getElementById('flowerContainer');
+        const message = document.getElementById('message');
+
+        btn.addEventListener('click', function() {
+            // Hide button
+            btn.style.transform = 'scale(0)';
+            btn.style.opacity = '0';
+
+            // Create flower
+            const flower = document.createElement('div');
+            flower.className = 'flower';
+            container.appendChild(flower);
+
+            // Create petals
+            const petalCount = 8;
+            const petalSize = 40;
+            const centerSize = 20;
+
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.width = `${petalSize}px`;
+                petal.style.height = `${petalSize}px`;
+                petal.style.transform = `rotate(${i * (360/petalCount)}deg) translate(${petalSize}px) rotate(45deg)`;
+                
+                // Animate petals
+                petal.style.animation = `bloomPetal 1s ${i * 0.1}s forwards`;
+                flower.appendChild(petal);
+            }
+
+            // Create center
+            const center = document.createElement('div');
+            center.className = 'center';
+            center.style.width = `${centerSize}px`;
+            center.style.height = `${centerSize}px`;
+            center.style.animation = 'bloomCenter 1s 0.8s forwards';
+            flower.appendChild(center);
+
+            // Create sprinkles
+            setTimeout(() => {
+                createSprinkles();
+                message.style.opacity = '1';
+            }, 1000);
+
+            // Animate flower container
+            flower.style.animation = 'bloomFlower 1s forwards';
+        });
+
+        function createSprinkles() {
+            const sprinkleCount = 30;
+            
+            for (let i = 0; i < sprinkleCount; i++) {
+                const sprinkle = document.createElement('div');
+                sprinkle.className = 'sprinkle';
+                
+                // Random size between 5-15px
+                const size = Math.random() * 10 + 5;
+                sprinkle.style.width = `${size}px`;
+                sprinkle.style.height = `${size}px`;
+                
+                // Random position
+                sprinkle.style.left = `${50 + (Math.random() * 40 - 20)}%`;
+                sprinkle.style.top = `${50 + (Math.random() * 40 - 20)}%`;
+                
+                // Random color
+                const colors = ['#ffb6c1', '#ff69b4', '#ff1493', '#ffa07a'];
+                sprinkle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random animation
+                const angle = Math.random() * 360;
+                const distance = Math.random() * 100 + 50;
+                sprinkle.style.animation = `sprinkle 1s ${i * 0.05}s forwards`;
+                
+                document.body.appendChild(sprinkle);
+                
+                // Remove after animation
+                setTimeout(() => sprinkle.remove(), 2000);
+            }
+        }
+
+        // Add CSS animations dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes bloomFlower {
+                0% { width: 0; height: 0; opacity: 0; }
+                100% { width: 200px; height: 200px; opacity: 1; }
+            }
+            
+            @keyframes bloomPetal {
+                0% { opacity: 0; transform: rotate(0deg) translate(0) rotate(45deg); }
+                100% { opacity: 0.9; transform: rotate(var(--rot)) translate(40px) rotate(45deg); }
+            }
+            
+            @keyframes bloomCenter {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+                100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            }
+            
+            @keyframes sprinkle {
+                0% { opacity: 0; transform: translate(0, 0) scale(0); }
+                50% { opacity: 1; transform: translate(var(--x), var(--y)) scale(1); }
+                100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
